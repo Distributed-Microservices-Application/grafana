@@ -4,7 +4,7 @@ Grafana is provisioned with a Prometheus datasource and a starter dashboard for 
 
 ## Run
 
-From `Docker-Compose/`:
+From `../Docker-Compose`:
 
 ```bash
 docker compose up --build -d
@@ -21,10 +21,12 @@ Open Grafana: http://localhost:3001
 - Dashboard provider: `grafana/provisioning/dashboards/dashboards.yml`
 - Dashboard JSON: `grafana/dashboards/distributed-sum-overview.json`
 
-The "Distributed Sum Overview" dashboard shows:
+## "Distributed Sum Overview" dashboard
+
+Shows:
 
 - Current running total (Service-B)
-- HTTP request rates (Service-A / Service-B)
+- HTTP request rates (Service-B)
 - gRPC request rate (Service-A)
 - Outbox claimed/published/failed activity (Service-A)
 - Kafka consume/add activity (Service-B)
