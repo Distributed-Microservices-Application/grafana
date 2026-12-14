@@ -1,32 +1,8 @@
 # Grafana
 
-Grafana is provisioned with a Prometheus datasource and a starter dashboard for this project.
+Grafana provisioning for the stack.
 
-## Run
+- Datasource: Prometheus (`provisioning/datasources/datasource.yml`)
+- Dashboard: "Distributed Sum Overview" (`dashboards/distributed-sum-overview.json`)
 
-From `../Docker-Compose`:
-
-```bash
-docker compose up --build -d
-```
-
-Open Grafana: http://localhost:3001
-
-- Username: `admin`
-- Password: `admin`
-
-## Provisioning
-
-- Datasource: `grafana/provisioning/datasources/datasource.yml`
-- Dashboard provider: `grafana/provisioning/dashboards/dashboards.yml`
-- Dashboard JSON: `grafana/dashboards/distributed-sum-overview.json`
-
-## "Distributed Sum Overview" dashboard
-
-Shows:
-
-- Current running total (Service-B)
-- HTTP request rates (Service-B)
-- gRPC request rate (Service-A)
-- Outbox claimed/published/failed activity (Service-A)
-- Kafka consume/add activity (Service-B)
+Run via `../Docker-Compose` and open http://localhost:3001 (`admin` / `admin`).
